@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-4">Admin Dashboard</h2>
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h3>👥</h3>
+                <h5 class="card-title">View Employees</h5>
+                <p class="card-text">See all employees and their details</p>
+                <a href="{{ url_for('view_employees') }}" class="btn btn-primary">View Employees</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h3>➕</h3>
+                <h5 class="card-title">Add Employee</h5>
+                <p class="card-text">Add new employee to the system</p>
+                <a href="{{ url_for('add_employee') }}" class="btn btn-primary">Add Employee</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h3>⚙️</h3>
+                <h5 class="card-title">Update Settings</h5>
+                <p class="card-text">Update salary, bonus, hourly rate etc.</p>
+                <a href="{{ url_for('update_settings') }}" class="btn btn-primary">Update Settings</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body text-center">
+                <h3>📊</h3>
+                <h5 class="card-title">Payroll Report</h5>
+                <p class="card-text">Generate and view payroll reports</p>
+                <a href="{{ url_for('payroll_report') }}" class="btn btn-primary">View Report</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body text-center">
+                <h3>🚪</h3>
+                <h5 class="card-title">Logout</h5>
+                <p class="card-text">Exit admin panel</p>
+                <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

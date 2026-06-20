@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Payroll System{% endblock %}
+
+{% block content %}
+<div class="text-center">
+    <h1 class="display-4">Welcome to Employee Payroll System</h1>
+    <p class="lead">Manage your employees and payroll with ease</p>
+    <hr class="my-4">
+    <div class="row mt-5">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">👤 Admin Login</h5>
+                    <p class="card-text">Manage employees, update salaries, and generate reports</p>
+                    <a href="{{ url_for('login') }}" class="btn btn-primary">Login as Admin</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">👥 Employee Login</h5>
+                    <p class="card-text">View your profile, check salary, and update information</p>
+                    <a href="{{ url_for('login') }}" class="btn btn-primary">Login as Employee</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

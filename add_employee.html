@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Add Employee{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-4">Add New Employee</h2>
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <form method="POST" onchange="toggleEmployeeFields()">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="employee_id" class="form-label">Employee ID</label>
+                        <input type="text" class="form-control" id="employee_id" name="employee_id" required>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="phone_number" class="form-label">Phone Number</label>
+                        <input type="text" class="form-control" id="phone_number" name="phone_number" required>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="age" class="form-label">Age</label>
+                        <input type="number" class="form-control" id="age" name="age" required>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="department" class="form-label">Department</label>
+                        <input type="text" class="form-control" id="department" name="department" required>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="role" class="form-label">Role</label>
+                        <input type="text" class="form-control" id="role" name="role" required>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="salary" class="form-label">Base Salary</label>
+                        <input type="number" class="form-control" id="salary" name="salary" step="0.01" required>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password" required>
+            </div>
+            <div class="mb-3">
+                <label for="employee_type" class="form-label">Employee Type</label>
+                <select class="form-select" id="employee_type" name="employee_type" required onchange="toggleEmployeeFields()">
+                    <option value="full_time">Full Time</option>
+                    <option value="part_time">Part Time</option>
+                    <option value="contract">Contract</option>
+                </select>
+            </div>
+            <div id="full_time_fields">
+                <div class="mb-3">
+                    <label for="bonus" class="form-label">Bonus</label>
+                    <input type="number" class="form-control" id="bonus" name="bonus" step="0.01">
+                </div>
+            </div>
+            <div id="part_time_fields" style="display: none;">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="hourly_rate" class="form-label">Hourly Rate</label>
+                            <input type="number" class="form-control" id="hourly_rate" name="hourly_rate" step="0.01">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="hours" class="form-label">Hours Worked</label>
+                            <input type="number" class="form-control" id="hours" name="hours" step="0.5">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Add Employee</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function toggleEmployeeFields() {
+    const empType = document.getElementById('employee_type').value;
+    const fullTimeFields = document.getElementById('full_time_fields');
+    const partTimeFields = document.getElementById('part_time_fields');
+    
+    if (empType === 'full_time') {
+        fullTimeFields.style.display = 'block';
+        partTimeFields.style.display = 'none';
+    } else if (empType === 'part_time') {
+        fullTimeFields.style.display = 'none';
+        partTimeFields.style.display = 'block';
+    } else {
+        fullTimeFields.style.display = 'none';
+        partTimeFields.style.display = 'none';
+    }
+}
+</script>
+{% endblock %}

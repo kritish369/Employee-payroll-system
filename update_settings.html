@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Update Settings{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-4">Update Employee Settings</h2>
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Update Salary</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <input type="hidden" name="action" value="salary">
+                    <div class="mb-3">
+                        <select class="form-select" name="employee_id" required>
+                            <option value="">Select Employee</option>
+                            {% for emp_id, emp in employees.items() %}
+                                <option value="{{ emp_id }}">{{ emp.name }} ({{ emp_id }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <input type="number" class="form-control" name="salary" placeholder="New Salary" step="0.01" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Salary</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Update Bonus</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <input type="hidden" name="action" value="bonus">
+                    <div class="mb-3">
+                        <select class="form-select" name="employee_id" required>
+                            <option value="">Select Employee</option>
+                            {% for emp_id, emp in employees.items() %}
+                                <option value="{{ emp_id }}">{{ emp.name }} ({{ emp_id }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <input type="number" class="form-control" name="bonus" placeholder="New Bonus" step="0.01" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Bonus</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Update Hourly Rate</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <input type="hidden" name="action" value="hourly_rate">
+                    <div class="mb-3">
+                        <select class="form-select" name="employee_id" required>
+                            <option value="">Select Employee</option>
+                            {% for emp_id, emp in employees.items() %}
+                                <option value="{{ emp_id }}">{{ emp.name }} ({{ emp_id }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <input type="number" class="form-control" name="hourly_rate" placeholder="New Hourly Rate" step="0.01" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Hourly Rate</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Update Project Pay</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <input type="hidden" name="action" value="project_pay">
+                    <div class="mb-3">
+                        <select class="form-select" name="employee_id" required>
+                            <option value="">Select Employee</option>
+                            {% for emp_id, emp in employees.items() %}
+                                <option value="{{ emp_id }}">{{ emp.name }} ({{ emp_id }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <input type="number" class="form-control" name="project_pay" placeholder="New Project Pay" step="0.01" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Project Pay</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
